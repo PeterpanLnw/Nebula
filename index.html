@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEBULA - Your Universe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#ffdad6",
+                    "inverse-on-surface": "#362e37",
+                    "on-tertiary-fixed-variant": "#6e208c",
+                    "on-tertiary-fixed": "#320046",
+                    "primary-fixed": "#ffd9e4",
+                    "outline": "#a78992",
+                    "on-background": "#ecdeeb",
+                    "surface": "#18111a",
+                    "surface-dim": "#18111a",
+                    "on-primary": "#640038",
+                    "on-primary-container": "#5d0034",
+                    "on-secondary-fixed": "#330e23",
+                    "surface-container-low": "#201922",
+                    "inverse-surface": "#ecdeeb",
+                    "surface-container-high": "#2f2731",
+                    "primary-container": "#ff4fa3",
+                    "secondary-container": "#683b52",
+                    "tertiary": "#edb1ff",
+                    "on-error": "#690005",
+                    "surface-tint": "#ffb0cc",
+                    "on-secondary": "#4c2339",
+                    "secondary-fixed-dim": "#f2b5d1",
+                    "error-container": "#93000a",
+                    "on-primary-fixed": "#3e0021",
+                    "outline-variant": "#584048",
+                    "on-tertiary": "#520070",
+                    "secondary": "#f2b5d1",
+                    "primary": "#ffb0cc",
+                    "on-surface": "#ecdeeb",
+                    "surface-container-highest": "#3a323c",
+                    "tertiary-fixed-dim": "#edb1ff",
+                    "primary-fixed-dim": "#ffb0cc",
+                    "secondary-fixed": "#ffd8e8",
+                    "tertiary-container": "#c374e1",
+                    "surface-bright": "#3f3640",
+                    "on-secondary-fixed-variant": "#65394f",
+                    "on-secondary-container": "#e3a8c3",
+                    "inverse-primary": "#b7046c",
+                    "surface-container": "#241d26",
+                    "surface-variant": "#3a323c",
+                    "error": "#ffb4ab",
+                    "on-primary-fixed-variant": "#8d0051",
+                    "tertiary-fixed": "#f9d8ff",
+                    "surface-container-lowest": "#120c14",
+                    "on-tertiary-container": "#4d0069",
+                    "on-surface-variant": "#dfbec8",
+                    "background": "#18111a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "sm": "12px",
+                    "margin-mobile": "20px",
+                    "md": "24px",
+                    "xl": "80px",
+                    "gutter": "20px",
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "headline-md": ["Syne"],
+                    "display-lg": ["Syne"],
+                    "display-lg-mobile": ["Syne"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.1", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at 0% 0%, #2a1b2d 0%, #18111a 100%);
+            overflow-x: hidden;
+        }
+        .nebula-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(255, 79, 163, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(195, 116, 225, 0.1) 0%, transparent 40%);
+        }
+        .glass-card {
+            background: rgba(24, 17, 26, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 176, 204, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .drag-handle {
+            cursor: grab;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .glass-card:hover .drag-handle {
+            opacity: 0.6;
+        }
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 176, 204, 0.5);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary">
+<div class="nebula-bg"></div>
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-40 backdrop-blur-md bg-surface/10 border-b border-white/10 flex justify-between items-center px-margin-mobile py-sm md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity cursor-pointer">menu</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile tracking-tighter text-primary drop-shadow-[0_0_10px_rgba(255,176,204,0.8)]">NEBULA</h1>
+</div>
+<div class="flex items-center gap-base">
+<div class="hidden md:flex gap-md mr-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">EXPLORE</a>
+<a class="font-label-sm text-label-sm text-primary font-bold" href="#">LIBRARY</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">RADIO</a>
+</div>
+<img alt="User" class="w-10 h-10 rounded-full border border-primary/20 p-0.5 shadow-[0_0_10px_rgba(255,176,204,0.3)]" data-alt="A futuristic professional profile avatar of a young creative professional with neon-pink ambient lighting reflecting off their face. The background is a soft-focus digital nebula in shades of deep violet and electric magenta. The style is high-fashion cyberpunk with a luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcONYNOX5T0GlnWBXEdLvKyeTJ_8PsQbIx1HRrhkcb5zqt8lHC1EMfQXMC1lYF2RifjrRXqzTfczId6U1flaLu5VPMnSoQtJq7htzZemtD6MLyrCbjKzZK--MmIacVU9L-vvc3XYqiC-XuVppTetbXyNm-ULObRY7FCF8Houi-10kUz8POgvc_QQEie1pZebvp8_o6t8hEDNM99xyrS6eAQTl0KwJfeqhMCe2va5VI3u_qot5p1YqdmRw-qovTG2EO5s_TlBUEc9I8"/>
+</div>
+</header>
+<main class="pt-32 pb-32 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Header Section -->
+<header class="mb-lg">
+<h2 class="font-display-lg text-display-lg text-primary glow-text mb-2">Your Universe</h2>
+<p class="text-on-surface-variant font-body-md opacity-80">Curated frequencies for your digital journey.</p>
+</header>
+<!-- Filter/Action Bar -->
+<div class="flex gap-sm overflow-x-auto pb-md custom-scrollbar mb-lg no-scrollbar">
+<button class="px-md py-2 bg-primary-container text-on-primary rounded-full font-label-sm text-label-sm whitespace-nowrap shadow-[0_0_15px_rgba(255,79,163,0.4)]">All Assets</button>
+<button class="px-md py-2 glass-card rounded-full font-label-sm text-label-sm whitespace-nowrap text-on-surface-variant hover:text-on-surface">Playlists</button>
+<button class="px-md py-2 glass-card rounded-full font-label-sm text-label-sm whitespace-nowrap text-on-surface-variant hover:text-on-surface">Albums</button>
+<button class="px-md py-2 glass-card rounded-full font-label-sm text-label-sm whitespace-nowrap text-on-surface-variant hover:text-on-surface">Downloaded</button>
+<button class="px-md py-2 glass-card rounded-full font-label-sm text-label-sm whitespace-nowrap text-on-surface-variant hover:text-on-surface">Liked Artists</button>
+</div>
+<!-- Main Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-xl">
+<!-- Featured: Your Playlists -->
+<section class="md:col-span-3">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Your Playlists</h3>
+<button class="text-primary font-label-sm text-label-sm flex items-center gap-xs">REORDER <span class="material-symbols-outlined text-[18px]">drag_handle</span></button>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Playlist Card 1 -->
+<div class="glass-card p-md rounded-xl relative group">
+<div class="drag-handle absolute top-4 right-4 z-10">
+<span class="material-symbols-outlined text-white">drag_indicator</span>
+</div>
+<div class="aspect-square w-full rounded-lg overflow-hidden mb-sm shadow-xl relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="An abstract 3D render of vibrant pink and deep purple liquid silk waves swirling together under soft studio lighting. The aesthetic is ultra-modern, dreamy, and high-end luxury music artwork. The scene is illuminated with a soft neon pink glow and features sharp edge highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr6nc74OEhiHVlTn8TOEvSBisHnn5ykjK4hcgSMvHIa04axYfFkcLalq9vYx3M2b5cnQ3FJEopH5I6419YZcPZHz-5IrVN4DnCfsP60TV5uWvlshgVdPWPEYGYYdQOM0WkA5e8wZzZuiqQELa4fxt_lW9UvyuzUtk6XCnJdBwp8kQCrpPnzVxTZaKc-d5jz6IVnbwvn22HBCm1ACkrWZ-zDbautXB7HRIDavjnaJUuS3_7ogj-LDhWr2k00GlKViMmxHVVup460Ojc"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[48px] drop-shadow-lg" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h4 class="font-body-md font-bold text-on-surface truncate">Hyper-Focus Drive</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">48 Tracks • Updated yesterday</p>
+</div>
+<!-- Playlist Card 2 -->
+<div class="glass-card p-md rounded-xl relative group">
+<div class="drag-handle absolute top-4 right-4 z-10">
+<span class="material-symbols-outlined text-white">drag_indicator</span>
+</div>
+<div class="aspect-square w-full rounded-lg overflow-hidden mb-sm shadow-xl relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A minimalist digital landscape featuring a single glowing neon prism floating over a calm dark ocean at twilight. The sky is a gradient of deep magenta and obsidian black. Soft pink volumetric lighting creates a dreamy, atmospheric mood typical of high-fidelity electronic music covers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWDnlYxpznTXQF4JWiipa4k7RJHUj0lNmWii9_WnEWJy_SAbnRqNrGZcE25s117Ht7jlwQNSBsoahIN9ZkjUAsffaLZBaunuwComDftn2NwGxp4wqJs0KNPohi9SCUMyuz1uKB5UUS-KEsDRjNk9N9HQUZ6P8jE2No3r35wCQ5qksk1GcnVAaAcVx-o8zNzIQEH0NycUZaxmHXxo6wvk-dK6TxPsxFObHDMprWPdfwq0njmKyv71GKchPSvNjAcHeolUUvhfjNYfBc"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[48px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h4 class="font-body-md font-bold text-on-surface truncate">Midnight Echoes</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">126 Tracks • Cyber Muse</p>
+</div>
+<!-- Playlist Card 3 -->
+<div class="glass-card p-md rounded-xl relative group">
+<div class="drag-handle absolute top-4 right-4 z-10">
+<span class="material-symbols-outlined text-white">drag_indicator</span>
+</div>
+<div class="aspect-square w-full rounded-lg overflow-hidden mb-sm shadow-xl relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A high-fashion shot of a futuristic concert venue with thousands of tiny pink laser lights piercing through a hazy atmosphere. The silhouettes of a crowd are visible against a backdrop of vibrant violet energy waves. The style is energetic, premium, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyC_S3wRrkf62XyAjXLmZqbLWsD7aNXWJDV9w17ElxjR02fFZALqYqM89kKoOTIxent2fpmzsRA_SKC8BpHzN2sDbI-KRXBSMinl8Ak_y7BaeHw6dx4GYf2QzXhBg3Gda7cxu66rau38tFTTlqDID9xMDwuZP-J01pOz_lAMBc35rLMBu8rYqaIDvi8GHBL7-ab6TSX2H9s4-0l0pKs_bI5RLH7CKKiGKs_w7PZTsSDvyU51N5rnTeAoNnVJHeae1skiF2E254z5fW"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[48px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h4 class="font-body-md font-bold text-on-surface truncate">Ethereal Summer</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">24 Tracks • Liked</p>
+</div>
+</div>
+</section>
+<!-- Sidebar: Recent & Downloaded -->
+<aside class="md:col-span-1 space-y-lg">
+<section>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Recently Added</h3>
+<div class="space-y-sm">
+<!-- Small List Item 1 -->
+<div class="glass-card flex items-center p-sm rounded-lg group">
+<img class="w-12 h-12 rounded mr-md object-cover" data-alt="Close up of a vintage vinyl record player with a glowing neon stylus. The lighting is low-key with intense pink and purple highlights reflecting off the metallic surfaces. High-end product photography style with a futuristic twist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgfbw2HnnkFnZGkj-kuHaihoXfKwP4tT8cas4K2nKAm5ReTFJJOIH39f6AB9MLUwSJaj8_ajwn8wLl5gfSTq8k5ODCZMbazz_v7DZrJ2QaDP8VTKrUyzUp23DZ-ncM5aReREVZH7cEd0kELYa3gwxcShV5pALcqSC88qwd6i34UXD1FQMbxUoa0e_IG-LnrTSAwQYBnqRZE5LUyJ-b7KJPn56uBIatEgrs1giSKkYMBB6Tr9wsaxALs8Dzms9xLQVv2aS9SSmpuSHa"/>
+<div class="flex-1 overflow-hidden">
+<p class="font-body-md font-bold truncate">Neon Nights</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">The Glitch</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">more_vert</span>
+</div>
+<!-- Small List Item 2 -->
+<div class="glass-card flex items-center p-sm rounded-lg group">
+<img class="w-12 h-12 rounded mr-md object-cover" data-alt="A macro shot of crystalline structures glowing from within with a soft fuchsia light. The background is blurred into a bokeh of deep purples and blues. A tech-noir aesthetic that feels high-fashion and luxurious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMZBMwH79f4N3Vx-nfaBWw02xp10oBK7dhK8UatYRYLqdu9SBUEinPhsnyIhGvDpIe1cD-379a5dK_Vc5fYiUD82Sw1OG86vuIqSv43LDe67mq2s88PdLduJL-0virtgf_5_YABEGQ-ejkw88yw9ptjVVWZ0FiNP1xQz_FeHIKj0t_KMNjkKBdTdzXhZs5wBUS3x73_39SQMYKLRMd5MBP4PWdlw2ZzIdIUfI7PuADI-J6rYYhzH3mPKM0B28NDwcDtMpQch1PRFhg"/>
+<div class="flex-1 overflow-hidden">
+<p class="font-body-md font-bold truncate">Crystal Vision</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Luma</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">more_vert</span>
+</div>
+</div>
+</section>
+<section>
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Downloaded</h3>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">download_done</span>
+</div>
+<div class="glass-card p-md rounded-xl bg-primary-container/5 border-primary/20">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">STORAGE STATUS</p>
+<div class="h-1 w-full bg-white/10 rounded-full mb-2">
+<div class="h-full bg-primary w-2/3 rounded-full shadow-[0_0_8px_#ffb0cc]"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">14.2 GB used of 20 GB</p>
+</div>
+</section>
+</aside>
+</div>
+<!-- Section: Liked Albums -->
+<section class="mb-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Liked Albums</h3>
+<div class="flex gap-md overflow-x-auto pb-md no-scrollbar">
+<div class="min-w-[160px] group cursor-pointer">
+<img class="w-40 h-40 rounded-xl mb-2 object-cover transition-all group-hover:ring-2 ring-primary ring-offset-4 ring-offset-surface shadow-2xl" data-alt="Abstract fluid art using metallic pink and violet colors. The swirls are intricate and look like expensive silk fabric caught in a breeze. The mood is highly artistic, luxurious, and serene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCix_9SdRPpVdZtj0NJgWc_0PXCqRkHef4GnZ1o-Vqmd_WxiN1iP6BIvNwTYsAaElp06Axm82RLGQZiZpGjtr7_wmrQvZ8odcN78VgcaKcXGVDMLX8hlDNlbIto9Mt7Ys5EkHHAmAYcjaQPr5hS65yD2_WyTCPiFgltPP7mMRw8w7oF61dxG_EmgUb7NThSsC0fEIiWBkCW0ISaIdv9EzGdlgrTd1_eDx3PMTrAUD7xFwmZmmA2nFLEZdAjkqUvtOSzoA74t5tnnWgk"/>
+<p class="font-body-md font-bold truncate">Vortex</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Astra</p>
+</div>
+<div class="min-w-[160px] group cursor-pointer">
+<img class="w-40 h-40 rounded-xl mb-2 object-cover transition-all group-hover:ring-2 ring-primary ring-offset-4 ring-offset-surface shadow-2xl" data-alt="A sprawling futuristic city at night viewed from high above. The buildings are silhouetted against a neon pink and purple sky. Tiny electric blue lights dot the streets below. Cinematic, large-scale cyberpunk architectural style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcCARcmD8PE0vMoZlyL0CttoQ--n2hlXsPMiEqNpnqVJXZvPU_9Wq7ywve-xOe0v9FXwLuojwXFMelRhjp0K3cnkjNaC6CggsWWig8qJuIQk_r_vCX6uLauma2o2GQH4GbJ-y0Ik6PUR5qwbVknCNnUhopveOXnjAyxtCqbKnPRtPD9pvjpGsYjZRUcPJXhEkGahZLw9fxeXoW22OWpTEe33bzj52hLxqZI3oVcl3I-OmF6MVtG_VOaiE4z65cE0hebSGlASfX8-iu"/>
+<p class="font-body-md font-bold truncate">Nebula City</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Synth Lord</p>
+</div>
+<div class="min-w-[160px] group cursor-pointer">
+<img class="w-40 h-40 rounded-xl mb-2 object-cover transition-all group-hover:ring-2 ring-primary ring-offset-4 ring-offset-surface shadow-2xl" data-alt="An ethereal portrait of a person wearing high-tech glass visors that reflect a swirling pink galaxy. The background is a soft, dark velvet. The overall aesthetic is avant-garde fashion and futuristic technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-tFAG1a3ubRdflmybVlkuIpii1QuOQ4tlZ6IVnsjmoiewRFSfiUXKDHMG09bBV61gr6IPDjNaHaBypQ_AIibYqyBG5ULcoQBQbTBuWtt6H7hsxNFtLae4dziV4OuCijCTVwn4Qb1kgVBrESRSbyk62-_bFJ1kteNk7cGPEURy_YhgbQNJbtPm-gak6y9swBFnzGai7nt4-p3iZlJ_rzglcx7LnnYNdpyxOrOo5nXo0ter78rKH3k-wpetT8p-NXsaNl6Ze2l6F3xS"/>
+<p class="font-body-md font-bold truncate">Visors</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Digital Soul</p>
+</div>
+<div class="min-w-[160px] group cursor-pointer">
+<img class="w-40 h-40 rounded-xl mb-2 object-cover transition-all group-hover:ring-2 ring-primary ring-offset-4 ring-offset-surface shadow-2xl" data-alt="Abstract 3D topography map glowing with neon magenta lines on a dark obsidian base. The peaks and valleys are sharp and defined, suggesting digital terrain and complex data. Clean, premium, and tech-focused design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBou55Sak89NHkOtN1bByC2Hyt59aKXbj2K2I7CM8ySMJt6jcb9lGMoaoqEtpOof_XmxAbdd7wM6p-qdOpQJ0ysTNvV2gJ-dx9gO7OkHOpMKCjAPknZgKMZK2RQk7CrblJDnmmBa8hXLMgCzzOh9d5QVvEIiDw1yJJZpWmJAgIH0c1utt16ErRGFiI-EPUweoAfyMpyouwRRCMa3dAnxGATa8xacoKoWv0mB3O7Xwdptacs8FaC3YQSsX2yVjWtxVzxSNVwztYxp7D-"/>
+<p class="font-body-md font-bold truncate">Topography</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">The Grid</p>
+</div>
+</div>
+</section>
+<!-- Section: Saved Songs -->
+<section>
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Saved Songs</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-xs font-label-sm text-label-sm">VIEW ALL <span class="material-symbols-outlined">arrow_forward_ios</span></button>
+</div>
+<div class="glass-card rounded-2xl overflow-hidden divide-y divide-white/5">
+<!-- Song Row 1 -->
+<div class="p-md flex items-center hover:bg-white/5 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary mr-md" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<div class="flex-1">
+<p class="font-body-md font-bold">Midnight Pulsar</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Nebula Drift</p>
+</div>
+<p class="hidden md:block font-label-sm text-label-sm text-on-surface-variant mr-xl">Cosmic Horizons</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mr-md">4:12</p>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">more_horiz</span>
+</div>
+<!-- Song Row 2 -->
+<div class="p-md flex items-center hover:bg-white/5 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary mr-md" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<div class="flex-1">
+<p class="font-body-md font-bold">Electric Rain</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Storm Chaser</p>
+</div>
+<p class="hidden md:block font-label-sm text-label-sm text-on-surface-variant mr-xl">Weather Systems</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mr-md">3:45</p>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">more_horiz</span>
+</div>
+<!-- Song Row 3 -->
+<div class="p-md flex items-center hover:bg-white/5 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary mr-md" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<div class="flex-1">
+<p class="font-body-md font-bold">Neon Velvet</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Velvet underground</p>
+</div>
+<p class="hidden md:block font-label-sm text-label-sm text-on-surface-variant mr-xl">Silk &amp; Circuits</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mr-md">5:20</p>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">more_horiz</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-surface/30 backdrop-blur-xl border-t border-white/10 z-50 rounded-t-xl shadow-[0_-10px_40px_rgba(0,0,0,0.5)] md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-sm text-label-sm">Trend</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary drop-shadow-[0_0_8px_rgba(255,176,204,0.6)] font-bold active:transform scale-110 duration-300 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">library_music</span>
+<span class="font-label-sm text-label-sm">Library</span>
+</div>
+</nav>
+<!-- Floating Playback Bar (Luxury Component) -->
+<div class="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-2xl glass-card p-sm rounded-full flex items-center gap-md z-40 shadow-[0_0_30px_rgba(255,79,163,0.2)]">
+<div class="relative w-12 h-12 flex-shrink-0">
+<img class="w-full h-full rounded-full object-cover animate-[spin_10s_linear_infinite]" data-alt="The circular cover art of an album spinning like a vinyl record, featuring a vibrant pink and purple nebula design. The art is centered in a high-tech interface with glowing neon pulses around the edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpNGYKFW87RcttwIu1hjKF7KFzvpZ4e64K7ynEwQ-4Au6WrrOsCy9MYRgQi-9OJJw0LZn-0l__iwPrgdw1m31xZWC6GrvQ6rpvLQUZtAuwKs4bjiKuvDs0I1lIjM-vP28zIZEf9P8z2kfAf3Smq-O0tjhNWdgQ7Qv0HGnA17Uv6jGziUG6BAkHdq1945XeQRU37d80kWVgjeNnn6ZdnMNIL0tWuOlldg_ECw6RV-1luVMcsG0svT-j-yVB7bMLzi29q4lrdWmOIxid"/>
+<div class="absolute -inset-1 border border-primary/40 rounded-full animate-pulse"></div>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-body-md font-bold truncate text-primary">Hyper-Focus Drive</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">NEBULA Original Mix</p>
+</div>
+<div class="flex items-center gap-md pr-md">
+<span class="material-symbols-outlined text-on-surface hover:text-primary cursor-pointer transition-colors">skip_previous</span>
+<div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center text-on-primary shadow-[0_0_15px_rgba(255,79,163,0.6)] cursor-pointer hover:scale-110 transition-transform active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span>
+</div>
+<span class="material-symbols-outlined text-on-surface hover:text-primary cursor-pointer transition-colors">skip_next</span>
+</div>
+</div>
+<script>
+        // Simple drag feedback simulation
+        const cards = document.querySelectorAll('.glass-card');
+        cards.forEach(card => {
+            const handle = card.querySelector('.drag-handle');
+            if (handle) {
+                handle.addEventListener('mousedown', () => {
+                    card.style.opacity = '0.5';
+                    card.style.transform = 'scale(0.95)';
+                    card.style.borderColor = '#ffb0cc';
+                });
+                window.addEventListener('mouseup', () => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'scale(1)';
+                    card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                });
+            }
+        });
+
+        // Atmospheric mouse glow
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.querySelector('.nebula-bg');
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            glow.style.background = `
+                radial-gradient(circle at ${x}% ${y}%, rgba(255, 79, 163, 0.08) 0%, transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(255, 79, 163, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(195, 116, 225, 0.1) 0%, transparent 40%)
+            `;
+        });
+    </script>
+</body></html>
